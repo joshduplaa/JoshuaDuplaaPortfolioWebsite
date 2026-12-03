@@ -9,8 +9,6 @@ type Role = {
   company: string;
   start: string;
   end: string;
-  // Later stints at the same company, shown after the first date range.
-  laterPeriods?: { start: string; end: string }[];
   highlights: string[];
 };
 
@@ -19,12 +17,13 @@ const roles: Role[] = [
     title: 'Software Engineer',
     company: 'Mercor',
     start: 'Feb 2026',
-    end: 'Jul 2026',
-    laterPeriods: [{ start: 'Sep 2026', end: 'Present' }],
+    end: 'Present',
     highlights: [
-      'Contract role orchestrating agentic coding workflows with Claude Code to reproduce, diagnose, and fix issues across unfamiliar repositories, reviewing agent-generated patches for correctness, regressions, and test coverage before submission.',
-      'Developed 135+ Python coding problems, reference solutions, and test suites across 25 repositories to train AI coding models, earning a 99%+ quality rating; these were written without AI assistance using official documentation.',
-      'Evaluated AI-generated code and documented actionable feedback on correctness, architecture, edge cases, and regressions, and annotated code and images for reinforcement learning pipelines using detailed rubrics.'
+      'Diagnosed and fixed failures across unfamiliar repositories, many written in Go, by orchestrating frontier coding agents, reviewing each patch for correctness, regressions, failure handling, and test coverage.',
+      'Fixed retry handling in a Go gRPC client, correcting how the service recovered from failed and timed-out calls.',
+      'Built 10-round agentic evaluation chains on full-stack apps with ground-truth patches, 120 Playwright E2E checks, and mutation tests, packaged reproducibly in offline Docker.',
+      'Wrote Python solutions and pytest test suites for APEX software engineering benchmarks across 25 repositories to train AI coding models, earning a 99%+ quality rating in review.',
+      'Evaluated code and image RL systems with LLM-as-judge scoring for correctness, edge cases, and regressions.'
     ]
   },
   {
@@ -33,9 +32,9 @@ const roles: Role[] = [
     start: 'May 2024',
     end: 'Aug 2024',
     highlights: [
-      'Restored 25+ Windows servers during the global CrowdStrike SEV-1 outage and helped automate recovery for the remaining fleet, reducing downtime.',
-      'Monitored production multi-cloud infrastructure across AWS and Azure, using Azure Monitor and Kusto (KQL) to diagnose incidents and improve service reliability.',
-      'Built a self-service Kubernetes training platform on AKS with a supporting API, Azure DevOps pipelines, RBAC, and documentation, streamlining onboarding and cluster deployments for a 12-person team.'
+      'Brought 25+ production Windows servers back online during the global CrowdStrike SEV-1 outage and helped automate recovery for the remaining server fleet, reducing downtime.',
+      'Built a self-service Kubernetes training platform on AKS with a supporting API, RBAC, Azure DevOps CI/CD pipelines, and documentation, streamlining onboarding and cluster deployments for a 12-person team.',
+      'Triaged production incidents across multi-cloud AWS and Azure infrastructure using metrics and logs in Azure Monitor and Kusto (KQL), improving service reliability.'
     ]
   },
   {
@@ -44,8 +43,8 @@ const roles: Role[] = [
     start: 'Oct 2023',
     end: 'Jan 2025',
     highlights: [
-      'Built and maintained 15+ Power BI dashboards for the IMSE department and the College of Engineering, triaging report requests from non-technical staff and sending regular status updates.',
-      'Designed and standardized data pipelines in Python, Pandas, SQL, and DAX, turning ad hoc reporting into repeatable, validated workflows.'
+      'Built and maintained 15+ Power BI dashboards for IMSE and the College of Engineering, triaging report requests from non-technical staff and sending regular status updates.',
+      'Designed and standardized data pipelines in Python, Pandas, SQL, and DAX with data validation checks, turning ad hoc reporting into repeatable workflows.'
     ]
   },
   {
@@ -54,8 +53,8 @@ const roles: Role[] = [
     start: 'Jun 2023',
     end: 'Sep 2023',
     highlights: [
-      'Automated HIPAA-compliant Skilled Nursing Facility (SNF) server deployments and patching with Ansible and Terraform, making deployments consistent and repeatable as infrastructure as code.',
-      'Built YAML CI/CD pipelines in Azure DevOps to test, version, and deploy Terraform infrastructure as code.',
+      'Automated provisioning, configuration, and patching of HIPAA-compliant Skilled Nursing Facility servers with Terraform and Ansible, making server deployments consistent and repeatable as infrastructure as code.',
+      'Built YAML CI/CD pipelines in Azure DevOps to test, version, and roll out Terraform infrastructure changes.',
       'Placed 2nd in a company-sponsored cybersecurity Hackathon (CyberRange).'
     ]
   },
@@ -65,8 +64,8 @@ const roles: Role[] = [
     start: 'Aug 2022',
     end: 'Jan 2023',
     highlights: [
-      'Built Python data pipelines to collect, segment, and preprocess 100+ hours of video for evaluating real-time computer vision models.',
-      'Contributed to the development and evaluation of Mask R-CNN models in PyTorch, analyzing model performance on real-world video data.'
+      'Built Python ML pipelines to collect, segment, and preprocess 100+ hours of video for real-time computer vision evaluation.',
+      'Contributed to development and evaluation of Mask R-CNN models in PyTorch on real-world video data.'
     ]
   },
   {
@@ -107,9 +106,6 @@ export default function Experience() {
             </Box>
             <Typography sx={{ color: secondaryTextColor, fontSize: '0.9rem', whiteSpace: 'nowrap' }}>
               {role.start} &ndash; {role.end}
-              {role.laterPeriods?.map((p) => (
-                <React.Fragment key={p.start}>, {p.start} &ndash; {p.end}</React.Fragment>
-              ))}
             </Typography>
           </Box>
           <Box component="ul" sx={{
