@@ -9,6 +9,8 @@ type Role = {
   company: string;
   start: string;
   end: string;
+  // Later stints at the same company, shown after the first date range.
+  laterPeriods?: { start: string; end: string }[];
   highlights: string[];
 };
 
@@ -18,6 +20,7 @@ const roles: Role[] = [
     company: 'Mercor',
     start: 'Feb 2026',
     end: 'Jul 2026',
+    laterPeriods: [{ start: 'Sep 2026', end: 'Present' }],
     highlights: [
       'Contract role orchestrating agentic coding workflows with Claude Code to reproduce, diagnose, and fix issues across unfamiliar repositories, reviewing agent-generated patches for correctness, regressions, and test coverage before submission.',
       'Developed 135+ Python coding problems, reference solutions, and test suites across 25 repositories to train AI coding models, earning a 99%+ quality rating; these were written without AI assistance using official documentation.',
@@ -104,6 +107,9 @@ export default function Experience() {
             </Box>
             <Typography sx={{ color: secondaryTextColor, fontSize: '0.9rem', whiteSpace: 'nowrap' }}>
               {role.start} &ndash; {role.end}
+              {role.laterPeriods?.map((p) => (
+                <React.Fragment key={p.start}>, {p.start} &ndash; {p.end}</React.Fragment>
+              ))}
             </Typography>
           </Box>
           <Box component="ul" sx={{

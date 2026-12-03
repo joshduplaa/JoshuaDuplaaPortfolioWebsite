@@ -26,7 +26,7 @@ export default function Home() {
           <div>
             <div id='profilePic' style={{ borderColor: borderColor }}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="https://i.imgur.com/fP5IYuB.png" alt="Joshua Duplaa Profile Picture"/>
+              <img src="/images/profile.webp" alt="Joshua Duplaa Profile Picture" width={480} height={480}/>
             </div>
           </div>
           <div id='proTitle' style={{ color: textColor }}>
